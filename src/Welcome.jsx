@@ -1,5 +1,4 @@
-function Welcome() {
-  return <h1>Hello KLU Student</h1>;
+function Welcome(props) {
+  return <h2>Name: {props.name}</h2>;
 }
-
 export default Welcome;

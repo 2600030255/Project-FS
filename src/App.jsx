@@ -1,20 +1,25 @@
-import { useState, useEffect } from "react";
+import { useRef } from "react";
 
 function App() {
-  const [count, setCount] = useState(0);
-  console.log("Step 1");
+  const statusRef = useRef();
+  const messageRef = useRef();
 
-  useEffect(() => {
-    console.log(`Step 3: useEffect runs because count ${count} changed`);
-  }, [count]);
+  const updateStatus = () => {
+    statusRef.current.innerText = "Product Out of Stock";
+    statusRef.current.style.color = "red";
+    messageRef.current.innerText = "Delivery MayBe Available Tomorrow";
+    messageRef.current.style.color = "green";
+  };
 
   return (
     <div>
-      <h1>Step 2: Count = {count}</h1>
-      <button onClick={() => setCount(count + 1)}>Increase</button>
+      <h2 ref={statusRef}>Product Available</h2>
+
+      <p ref={messageRef}>Delivery Available Today</p>
+
+      <button onClick={updateStatus}>Update Status</button>
     </div>
   );
 }
 
 export default App;
-

@@ -1,6 +1,13 @@
-import Welcome from './Welcome';
+import { useState } from "react";
 
 function App() {
-  return <Welcome />;          
+  const [count, setCount] = useState(0);
+
+  return (
+    <div>
+      <h1>{count}</h1>
+      <button onClick={() => setCount(count + 1)}>Increase</button>
+    </div>
+  );
 }
-export default App
+export default App;

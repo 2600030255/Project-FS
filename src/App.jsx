@@ -1,25 +1,18 @@
-import { useRef } from "react";
+import { useNavigation } from "react-router-dom";
 
 function App() {
-  const statusRef = useRef();
-  const messageRef = useRef();
-
-  const updateStatus = () => {
-    statusRef.current.innerText = "Product Out of Stock";
-    statusRef.current.style.color = "red";
-    messageRef.current.innerText = "Delivery MayBe Available Tomorrow";
-    messageRef.current.style.color = "green";
-  };
+  const navigation = useNavigation();
 
   return (
     <div>
-      <h2 ref={statusRef}>Product Available</h2>
+      <h2>Navigation Example</h2>
 
-      <p ref={messageRef}>Delivery Available Today</p>
-
-      <button onClick={updateStatus}>Update Status</button>
+      {navigation.state === "idle" ? (
+        <p>Page Ready</p>
+      ) : (
+        <p>Loading...</p>
+      )}
     </div>
   );
 }
-
 export default App;

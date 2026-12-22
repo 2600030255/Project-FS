@@ -1,12 +1,12 @@
 import { useState } from "react";
 
 function App() {
-  const [count, setCount] = useState(0);
+  const [name, setName] = useState("Student");
 
   return (
     <div>
-      <h1>{count}</h1>
-      <button onClick={() => setCount(count + 1)}>Increase</button>
+      <h1>{name}</h1>
+      <button onClick={() => setName("Lakshmi")}>Change Name</button>
     </div>
   );
 }

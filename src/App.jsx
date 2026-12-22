@@ -1,14 +1,13 @@
 import { useState } from "react";
 
 function App() {
-  const [text, setText] = useState("");
+  const [show, setShow] = useState(true);
 
   return (
     <div>
-      <input onChange={(e) => setText(e.target.value)} />
-      <h2>{text}</h2>
+      <button onClick={() => setShow(!show)}>Toggle</button>
+      {show && <h1>Hello Student</h1>}
     </div>
   );
 }
-
 export default App;

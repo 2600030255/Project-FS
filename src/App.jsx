@@ -1,13 +1,14 @@
 import { useState } from "react";
 
 function App() {
-  const [name, setName] = useState("Student");
+  const [text, setText] = useState("");
 
   return (
     <div>
-      <h1>{name}</h1>
-      <button onClick={() => setName("Lakshmi")}>Change Name</button>
+      <input onChange={(e) => setText(e.target.value)} />
+      <h2>{text}</h2>
     </div>
   );
 }
+
 export default App;

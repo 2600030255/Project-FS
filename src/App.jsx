@@ -1,18 +1,15 @@
-import { useNavigation } from "react-router-dom";
-
 function App() {
-  const navigation = useNavigation();
-
+  const isLoggedIn = true;
+ 
   return (
     <div>
-      <h2>Navigation Example</h2>
-
-      {navigation.state === "idle" ? (
-        <p>Page Ready</p>
-      ) : (
-        <p>Loading...</p>
-      )}
+      <h2>Student Portal</h2>
+      {isLoggedIn
+        ? <p>Welcome to Student Dashboard</p>
+        : <p>Please log in to continue</p>
+      }
     </div>
   );
 }
+ 
 export default App;
